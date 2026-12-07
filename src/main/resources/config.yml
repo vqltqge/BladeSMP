@@ -262,3 +262,39 @@ dragon:
     duration: 10
     charge-duration: 60
 
+# ==============================
+#         STORM BLADE
+# ==============================
+
+venom:
+
+  passive:
+    enabled: true
+    # How many hits to poison (e.g. 10 is every tenth hit)
+    hits-to-strike: 10
+    # The amplifiers for the potion effects
+    # NOTE: the values are one less than their usual values
+    # So, poison 2 is 1 in this config
+    poison-amplifier: 1
+
+    # How long the poison should last in seconds
+    duration: 3
+
+  ability-one:
+    enabled: true
+    cooldown: 60
+    duration: 15
+
+    # The amplifiers for the potion effects
+    # NOTE: the values are one less than their usual values
+    # So, poison 2 is 1 in this config
+    poison-amplifier: 1
+
+    radius: 5
+
+  ability-two:
+    enabled: true
+    cooldown: 60
+    duration: 10
+
+    damage-amplifier: 1.1

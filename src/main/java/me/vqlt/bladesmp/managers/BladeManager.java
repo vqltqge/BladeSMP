@@ -542,6 +542,82 @@ public class BladeManager {
         return blade;
     }
 
+    // =========================
+    // VENOM BLADE
+    // =========================
+
+    public ItemStack createVenomBlade() {
+        ItemStack blade = new ItemStack(Material.NETHERITE_SWORD);
+        ItemMeta meta = blade.getItemMeta();
+
+        meta.setItemModel(new NamespacedKey("bladesmp", "venom_blade"));
+
+        meta.getPersistentDataContainer().set(
+                bladeKey,
+                PersistentDataType.STRING,
+                "venomBlade"
+        );
+
+        meta.displayName(
+                Component.text("✦ VENOM BLADE ✦")
+                        .color(TextColor.fromHexString("#006B3C"))
+                        .decorate(TextDecoration.BOLD)
+                        .decoration(TextDecoration.ITALIC, false)
+        );
+
+        meta.lore(List.of(
+                Component.text("✧ PASSIVE • Venomous Touch")
+                        .color(TextColor.fromHexString("#50C878"))
+                        .decorate(TextDecoration.BOLD)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text("Every " + plugin.getConfig().getInt("venom.passive.hits-to-strike", 10) + "th hit gives your opponent poison")
+                        .color(NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text((plugin.getConfig().getInt("venom.passive.poison-amplifier", 1) + 1) + " for " + plugin.getConfig().getInt("venom.passive.duration", 3) + " seconds.")
+                        .color(NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.empty(),
+
+                Component.text("✦ ABILITY I • Poison Cloud")
+                        .color(TextColor.fromHexString("#5A189A"))
+                        .decorate(TextDecoration.BOLD)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text("Emit a cloud of poison around you")
+                        .color(NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text("⌛ Cooldown: " + plugin.getConfig().getLong("venom.ability-one.cooldown", 60) + "s")
+                        .color(NamedTextColor.DARK_GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.empty(),
+
+                Component.text("◆ ABILITY II • Toxic Mark")
+                        .color(TextColor.fromHexString("#5A189A"))
+                        .decorate(TextDecoration.BOLD)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text("Mark the next player you hit. That player will take " + plugin.getConfig().getDouble("venom.ability-two.amplifier", 1.1) + "x damage from you.")
+                        .color(NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text("Duration: " + plugin.getConfig().getInt("venom.ability-two.duration", 10) + "s")
+                        .color(NamedTextColor.GRAY)
+                        .decoration(TextDecoration.ITALIC, false),
+
+                Component.text("⌛ Cooldown: " + plugin.getConfig().getLong("venom.ability-two.cooldown", 60) + "s")
+                        .color(NamedTextColor.DARK_GRAY)
+                        .decoration(TextDecoration.ITALIC, false)
+        ));
+
+        blade.setItemMeta(meta);
+        return blade;
+    }
+
 
     // =========================
     // BLADE CHOOSER
@@ -613,6 +689,10 @@ public class BladeManager {
 
     public boolean isDragonBlade(ItemStack item) {
         return isBlade(item, "dragonBlade");
+    }
+
+    public boolean isVenomBlade(ItemStack item) {
+        return isBlade(item, "venomBlade");
     }
 
     public boolean isRandomiser(ItemStack item) {
