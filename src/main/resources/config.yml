@@ -263,7 +263,7 @@ dragon:
     charge-duration: 60
 
 # ==============================
-#         STORM BLADE
+#         VENOM BLADE
 # ==============================
 
 venom:
@@ -271,7 +271,7 @@ venom:
   passive:
     enabled: true
     # How many hits to poison (e.g. 10 is every tenth hit)
-    hits-to-strike: 10
+    hits-to-poison: 10
     # The amplifiers for the potion effects
     # NOTE: the values are one less than their usual values
     # So, poison 2 is 1 in this config
@@ -297,4 +297,4 @@ venom:
     cooldown: 60
     duration: 10
 
-    damage-amplifier: 1.1
+    damage-multiplier: 1.1

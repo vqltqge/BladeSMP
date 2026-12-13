@@ -571,7 +571,7 @@ public class BladeManager {
                         .decorate(TextDecoration.BOLD)
                         .decoration(TextDecoration.ITALIC, false),
 
-                Component.text("Every " + plugin.getConfig().getInt("venom.passive.hits-to-strike", 10) + "th hit gives your opponent poison")
+                Component.text("Every " + plugin.getConfig().getInt("venom.passive.hits-to-poison", 10) + "th hit gives your opponent poison")
                         .color(NamedTextColor.GRAY)
                         .decoration(TextDecoration.ITALIC, false),
 
@@ -582,7 +582,7 @@ public class BladeManager {
                 Component.empty(),
 
                 Component.text("✦ ABILITY I • Poison Cloud")
-                        .color(TextColor.fromHexString("#5A189A"))
+                        .color(TextColor.fromHexString("#228B22"))
                         .decorate(TextDecoration.BOLD)
                         .decoration(TextDecoration.ITALIC, false),
 
@@ -597,7 +597,7 @@ public class BladeManager {
                 Component.empty(),
 
                 Component.text("◆ ABILITY II • Toxic Mark")
-                        .color(TextColor.fromHexString("#5A189A"))
+                        .color(TextColor.fromHexString("#228B22"))
                         .decorate(TextDecoration.BOLD)
                         .decoration(TextDecoration.ITALIC, false),
 

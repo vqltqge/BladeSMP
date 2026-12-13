@@ -82,4 +82,8 @@ public class PassiveManager {
     public void dragonPassive(Player player) {
         player.addPotionEffect(new PotionEffect(PotionEffectType.SPEED, 40, dragonPassiveAmplifier));
     }
+
+    public void venomPassive(Player player) {
+        player.addPotionEffect(new PotionEffect(PotionEffectType.POISON, (plugin.getConfig().getInt("venom.passive.duration", 3) * 20), (plugin.getConfig().getInt("venom.passive.poison-amplifier", 1))));
+    }
 }
